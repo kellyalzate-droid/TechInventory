@@ -1,4 +1,7 @@
+import os
+from dotenv import load_dotenv
 
+load_dotenv()
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 from openpyxl import load_workbook
@@ -7,8 +10,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from conexion import conectar_db
 
 app = Flask(__name__)
-app.secret_key = "CAMBIAR_POR_UNA_CLAVE_LARGA_Y_PRIVADA"
-
+app.secret_key = os.environ["SECRET_KEY"]
 
 def consulta_db(sql, params=(), uno=False, todos=False, commit=False):
     conn = conectar_db()
@@ -999,4 +1001,8 @@ def equipos_importar():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False
+    )

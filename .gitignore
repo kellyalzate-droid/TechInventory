@@ -22,3 +22,6 @@ respaldo_*.sql
 
 # Archivos temporales
 *.tmp
+# Scripts y pruebas locales
+importar_datos.py
+desktop/prueba_db.py

@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<h2>Reportes</h2><div class="card"><h3>Equipos por estado</h3><table><tr><th>Estado</th><th>Cantidad</th></tr>{% for x in por_estado %}<tr><td>{{ x.estado }}</td><td>{{ x.cantidad }}</td></tr>{% else %}<tr><td colspan="2">Sin datos.</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Equipos por categoría</h3><table><tr><th>Categoría</th><th>Cantidad</th></tr>{% for x in por_categoria %}<tr><td>{{ x.nombre }}</td><td>{{ x.cantidad }}</td></tr>{% endfor %}</table></div>{% endblock %}

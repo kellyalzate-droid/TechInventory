@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<h2>{{ 'Editar equipo' if equipo else 'Registrar equipo' }}</h2><div class="card"><form method="post">
+<label>Placa</label><input name="placa" required value="{{ equipo.placa if equipo else '' }}">
+<label>Serial</label><input name="serial" value="{{ equipo.serial if equipo else '' }}">
+<label>Nombre del equipo</label><input name="nombre" required value="{{ equipo.nombre if equipo else '' }}">
+<label>Marca</label><input name="marca" value="{{ equipo.marca if equipo else '' }}">
+<label>Modelo</label><input name="modelo" value="{{ equipo.modelo if equipo else '' }}">
+<label>Categoría</label><select name="categoria_id" required>{% for c in categorias %}<option value="{{ c.id }}" {% if equipo and equipo.categoria_id==c.id %}selected{% endif %}>{{ c.nombre }}</option>{% endfor %}</select>
+<label>Estado</label><select name="estado">{% for s in ['Disponible','Asignado','En mantenimiento','Dado de baja'] %}<option {% if equipo and equipo.estado==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+<label>Ubicación</label><input name="ubicacion" value="{{ equipo.ubicacion if equipo else '' }}">
+<button class="btn">Guardar</button> <a class="btn gray" href="{{ url_for('equipos') }}">Cancelar</a></form></div>{% endblock %}

@@ -1,0 +1,218 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TechInventory | Iniciar sesión</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #10243e, #193958, #2878d0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            border-radius: 20px;
+            padding: 42px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.22);
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+            border-radius: 18px;
+            background: linear-gradient(135deg,#2878d0,#22b8c7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #10243e;
+            margin: 0;
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 13px;
+            margin: 9px 0 30px;
+        }
+
+        .welcome {
+            color: #193958;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .description {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #43556b;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce4ed;
+            border-radius: 9px;
+            font-size: 14px;
+            margin-bottom: 19px;
+            outline: none;
+            transition: .2s;
+        }
+
+        input:focus {
+            border-color: #2878d0;
+            box-shadow: 0 0 0 3px rgba(40,120,208,.10);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg,#2878d0,#22aabd);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(40,120,208,.25);
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 17px;
+            background: #fee2e2;
+            color: #991b1b;
+            font-size: 13px;
+        }
+
+        .alert.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .alert.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 11px;
+            margin-top: 28px;
+            line-height: 1.7;
+        }
+
+        @media(max-width:480px) {
+            .login-container {
+                padding: 30px 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <div class="logo">▦</div>
+
+        <h1>TechInventory</h1>
+
+        <p class="subtitle">
+            GESTIÓN TECNOLÓGICA
+        </p>
+
+        <div class="welcome">
+            ¡Bienvenido!
+        </div>
+
+        <p class="description">
+            Ingresa tus credenciales para acceder al sistema.
+        </p>
+
+        {% with mensajes=get_flashed_messages(with_categories=true) %}
+            {% for categoria, mensaje in mensajes %}
+                <div class="alert {{ categoria }}">
+                    {{ mensaje }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label for="correo">Correo electrónico</label>
+
+            <input
+                type="email"
+                id="correo"
+                name="correo"
+                placeholder="correo@ejemplo.com"
+                autocomplete="username"
+                required
+            >
+
+            <label for="contrasena">Contraseña</label>
+
+            <input
+                type="password"
+                id="contrasena"
+                name="contrasena"
+                placeholder="Ingresa tu contraseña"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">
+                Iniciar sesión →
+            </button>
+
+        </form>
+
+        <div class="footer">
+            TechInventory © 2026<br>
+            Sistema de gestión de activos tecnológicos
+        </div>
+
+    </main>
+
+</body>
+</html>

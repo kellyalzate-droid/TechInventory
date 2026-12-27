@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Importar equipos{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>Importar equipos desde Excel</h2>
+        <p>Registra varios activos tecnológicos en una sola carga.</p>
+    </div>
+</div>
+
+<div class="card" style="max-width: 760px;">
+    <h3>Seleccionar archivo</h3>
+    <p>Usa la plantilla de TechInventory en formato .xlsx. No diligencies la columna de placa: el sistema asignará automáticamente el siguiente consecutivo disponible.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div class="form-group" style="margin: 20px 0;">
+            <label for="archivo">Archivo Excel (.xlsx)</label>
+            <input type="file" id="archivo" name="archivo" accept=".xlsx" required>
+        </div>
+        <button type="submit" class="btn">Importar equipos</button>
+        <a href="{{ url_for('equipos') }}" class="btn gray">Cancelar</a>
+    </form>
+</div>
+
+<div class="card" style="max-width: 760px; margin-top: 18px;">
+    <h3>Antes de importar</h3>
+    <ul>
+        <li>Las categorías deben existir previamente en TechInventory.</li>
+        <li>El nombre del equipo y la categoría son obligatorios.</li>
+        <li>Los seriales duplicados se omiten.</li>
+        <li>Las placas se generan automáticamente como TECH002, TECH003 y siguientes, según el mayor consecutivo registrado.</li>
+        <li>Los equipos que tengan errores se informarán y no impedirán importar las demás filas.</li>
+    </ul>
+</div>
+{% endblock %}

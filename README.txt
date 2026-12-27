@@ -1,34 +1,64 @@
-TECHINVENTORY - VERSION WEB INTEGRADA
-=====================================
+TECHINVENTORY
+Sistema de gestión de inventario tecnológico
 
-1. Haz una copia de seguridad de tu carpeta actual antes de copiar archivos.
-2. Conserva tu entorno virtual venv si ya lo tienes.
-3. Copia app.py, conexion.py, crear_admin.py y la carpeta templates al proyecto.
-4. En conexion.py escribe localmente la contraseña de MySQL de techinventory_user.
-   No compartas esa contraseña ni la subas al repositorio.
-5. En MySQL Workbench abre schema.sql y ejecútalo sobre la base techinventory.
-   El script usa CREATE TABLE IF NOT EXISTS y no borra las tablas existentes.
-   IMPORTANTE: si tus tablas existentes tienen tipos/columnas diferentes, revisa
-   DESCRIBE usuarios, DESCRIBE categorias, DESCRIBE equipos antes de usar.
-6. Instala dependencias:
-   .\venv\Scripts\python.exe -m pip install -r requirements.txt
-7. Si aún no existe un administrador, ejecuta:
-   .\venv\Scripts\python.exe crear_admin.py
-   Si getpass no funciona en la terminal de VS Code, ejecuta en CMD o PowerShell
-   externo; la contraseña no se muestra mientras se escribe.
-8. Inicia:
-   .\venv\Scripts\python.exe app.py
-9. Abre http://127.0.0.1:5000
+1. DESCRIPCIÓN
+TechInventory es una aplicación web desarrollada para gestionar
+equipos tecnológicos, categorías, usuarios, préstamos y mantenimientos.
 
-ROLES
-- Administrador: usuarios, categorías, equipos y administración.
-- Tecnico: equipos, categorías y cierre de mantenimientos.
-- Consulta: consulta general y reportes.
+2. TECNOLOGÍAS UTILIZADAS
+- Python
+- Flask
+- MySQL
+- TiDB Cloud
+- HTML
+- CSS
+- JavaScript
+- Git y GitHub
+- Render
 
-NOTAS
-- Este paquete es la versión web funcional inicial. No genera por sí solo el
-  instalador Windows .exe ni la aplicación Android .apk; esos son entregables
-  separados que se desarrollarán reutilizando la lógica y la base de datos.
-- Cambia app.secret_key por un valor largo y privado antes de desplegar.
-- No uses el servidor debug de Flask en producción.
-- Para un proyecto académico, documenta las pruebas y verifica cada flujo.
+3. ACCESO A LA APLICACIÓN
+Aplicación desplegada:
+https://techinventory-y5qc.onrender.com
+
+Repositorio de código fuente:
+https://github.com/kellyalzate-droid/TechInventory
+
+4. ESTRUCTURA DEL PROYECTO
+- app.py: aplicación principal Flask.
+- conexion.py: conexión con la base de datos.
+- crear_admin.py: creación del usuario administrador.
+- schema.sql: estructura de la base de datos.
+- requirements.txt: dependencias del proyecto.
+- isrgrootx1.pem: certificado de conexión segura.
+- templates/: plantillas HTML de la aplicación.
+
+5. INSTALACIÓN LOCAL
+1. Instalar Python y MySQL.
+2. Descargar o clonar el repositorio.
+3. Crear un entorno virtual.
+4. Instalar las dependencias:
+   pip install -r requirements.txt
+5. Configurar las variables de entorno en un archivo .env.
+6. Ejecutar la aplicación:
+   python app.py
+7. Abrir en el navegador:
+   http://127.0.0.1:5000
+
+6. BASE DE DATOS
+La aplicación utiliza TiDB Cloud como base de datos en producción.
+La conexión se configura mediante variables de entorno privadas.
+No se deben publicar contraseñas ni credenciales en GitHub.
+
+7. CONTROL DE VERSIONES
+El código fuente se almacena en GitHub para mantener el
+control de versiones y respaldar los avances del proyecto.
+
+8. ESTADO DEL PROYECTO
+La versión web se encuentra desarrollada y desplegada.
+Los componentes de escritorio y móvil corresponden a entregables
+independientes pendientes de desarrollo e integración.
+
+9. SEGURIDAD
+- Las credenciales se administran mediante variables de entorno.
+- La conexión con la base de datos utiliza certificado SSL.
+- Los archivos sensibles no deben publicarse en el repositorio.

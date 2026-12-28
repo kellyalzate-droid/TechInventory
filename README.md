@@ -20,178 +20,116 @@ El proyecto cuenta con tres entornos de uso: aplicación web, aplicación de esc
 
 ## 3. Tecnologías utilizadas
 
-- Python.
+- Python 3.
 - Flask.
 - Tkinter.
-- MySQL Connector.
-- TiDB Cloud.
-- HTML, CSS y JavaScript.
-- Capacitor y Android.
+- HTML y CSS.
+- MySQL / TiDB Cloud.
+- Capacitor.
+- Android Studio.
 - Git y GitHub.
-- Render.
-- OpenPyXL.
 
-## 4. Acceso al proyecto
+## 4. Arquitectura del sistema
 
-**Aplicación web:**
+El sistema utiliza una base de datos centralizada en TiDB Cloud, compatible con MySQL.
 
-https://techinventory-y5qc.onrender.com
+Los entornos web y escritorio se conectan a la base de datos para consultar y administrar la información. La aplicación móvil utiliza Capacitor para cargar la aplicación web desplegada.
 
-**Repositorio de código fuente:**
+## 5. Funcionalidades principales
 
-https://github.com/kellyalzate-droid/TechInventory
+- Inicio de sesión y control de acceso por roles.
+- Panel principal o dashboard.
+- Registro, consulta, edición y eliminación de equipos.
+- Administración de categorías.
+- Administración y activación de usuarios.
+- Registro de préstamos.
+- Registro de devoluciones.
+- Gestión de mantenimientos.
+- Consulta de reportes.
+- Importación de equipos desde Excel.
 
-**Aplicación móvil:**
+## 6. Entornos de ejecución
 
-El APK se encuentra en `mobile/entregables/TechInventory.apk`.
+| Entorno | Tecnología | Estado |
+|---|---|---|
+| Aplicación web | Python y Flask | Desarrollada y desplegada |
+| Aplicación de escritorio | Python y Tkinter | Desarrollada y probada |
+| Aplicación móvil | Android y Capacitor | APK generado e instalado |
 
-## 5. Estructura del proyecto
+## 7. Aplicación web
 
-```text
-TechInventory/
-├── desktop/
-├── documentacion/
-├── metricas/
-├── mobile/
-│   ├── android/
-│   ├── entregables/
-│   ├── www/
-│   ├── capacitor.config.json
-│   └── package.json
-├── pruebas/
-├── templates/
-├── uml/
-├── app.py
-├── conexion.py
-├── crear_admin.py
-├── importar_datos.py
-├── schema.sql
-├── requirements.txt
-├── README.md
-└── .gitignore
-```
+La aplicación web se encuentra desplegada en Render.
 
-## 6. Requisitos
+Enlace: https://techinventory-y5qc.onrender.com
 
-- Python 3.
-- Git.
-- Acceso a internet.
-- Acceso configurado a la base de datos TiDB Cloud.
-- Dependencias incluidas en `requirements.txt`.
-- Android Studio y Node.js para reconstruir la aplicación móvil.
-
-## 7. Instalación y configuración
-
-### 7.1 Descargar el proyecto
-
-```bash
-git clone https://github.com/kellyalzate-droid/TechInventory.git
-cd TechInventory
-```
-
-### 7.2 Crear el entorno virtual
+Para ejecutarla localmente, desde la carpeta principal:
 
 ```powershell
-python -m venv venv
-```
-
-### 7.3 Instalar dependencias
-
-```powershell
-pip install -r requirements.txt
-```
-
-### 7.4 Configurar la base de datos
-
-Crear un archivo `.env` en la carpeta principal con las credenciales correspondientes:
-
-```env
-DB_HOST=tu_host
-DB_PORT=4000
-DB_USER=tu_usuario
-DB_PASSWORD=tu_contrasena
-DB_NAME=techinventory
-DB_SSL_CA=isrgrootx1.pem
-```
-
-Los valores deben corresponder a las credenciales privadas de TiDB Cloud.
-
-El certificado SSL debe estar disponible localmente. No publicar credenciales ni certificados privados en el repositorio.
-
-## 8. Aplicación web
-
-Ejecutar desde la carpeta principal:
-
-```powershell
-python app.py
+.\venv\Scripts\python.exe app.py
 ```
 
 Abrir en el navegador:
 
-```text
 http://127.0.0.1:5000
-```
 
-La aplicación también está desplegada en Render.
-
-## 9. Aplicación de escritorio
+## 8. Aplicación de escritorio
 
 La aplicación de escritorio utiliza Python y Tkinter.
 
-Para ejecutarla desde la carpeta principal:
+Desde PowerShell, ingresar a la carpeta principal y ejecutar:
 
 ```powershell
 cd desktop
 ..\venv\Scripts\python.exe main.py
 ```
 
-El ejecutable generado se encuentra en:
+También se generó un ejecutable de Windows mediante PyInstaller.
 
-```text
-dist/TechInventoryDesktop/TechInventoryDesktop.exe
-```
+## 9. Aplicación móvil
 
-La aplicación requiere su configuración local de conexión a la base de datos.
+La aplicación móvil fue construida utilizando Capacitor y Android Studio.
 
-## 10. Aplicación móvil
+El proyecto genera un archivo APK instalable en dispositivos Android. La aplicación utiliza una vista web que carga el sistema publicado en Render.
 
-La aplicación móvil fue desarrollada mediante Capacitor y Android.
+Archivo APK:
 
-El APK generado se encuentra en:
+`mobile/entregables/TechInventory.apk`
 
-```text
-mobile/entregables/TechInventory.apk
-```
+## 10. Base de datos
 
-Para instalarla, transferir el APK a un dispositivo Android y autorizar su instalación cuando el dispositivo lo solicite.
+El proyecto utiliza TiDB Cloud, un servicio de base de datos compatible con MySQL.
 
-La aplicación móvil utiliza una vista WebView que carga la aplicación web desplegada en Render. Por esta razón requiere conexión a internet.
+El archivo `schema.sql` contiene la estructura de las siguientes tablas:
 
-Para sincronizar o reconstruir el proyecto Android:
+- usuarios
+- categorias
+- equipos
+- prestamos
+- mantenimientos
 
-```powershell
-cd mobile
-npm.cmd install
-npx.cmd cap sync android
-```
+La conexión se realiza mediante `conexion.py`, utilizando variables de entorno y un certificado SSL para proteger la comunicación.
 
-## 11. Base de datos
+## 11. Seguridad
 
-El proyecto utiliza TiDB Cloud, compatible con MySQL.
-
-El archivo `schema.sql` contiene la estructura de las tablas del sistema.
-
-La conexión se administra desde `conexion.py`, utilizando variables de entorno y certificado SSL.
-
-## 12. Seguridad
-
-El proyecto contempla:
+El proyecto contempla las siguientes medidas:
 
 - Uso de variables de entorno para las credenciales.
 - Conexión segura mediante SSL.
 - Validación de usuarios.
 - Almacenamiento de contraseñas mediante hash.
+- Control de acceso según roles.
 - Exclusión de archivos sensibles del control de versiones.
+
+## 12. Documentación y diagramas
+
+Los diagramas UML y la documentación del proyecto se encuentran en las carpetas correspondientes del repositorio.
+
+La carpeta `uml` contiene:
+
+- Diagrama de casos de uso.
+- Diagrama entidad-relación.
+- Diagrama de actividad.
+- Diagrama de arquitectura.
 
 ## 13. Control de versiones
 
@@ -201,20 +139,25 @@ Repositorio:
 
 https://github.com/kellyalzate-droid/TechInventory
 
-## 14. Estado del proyecto
+El repositorio permite conservar los cambios, respaldar el desarrollo y mantener organizada la evolución del proyecto.
+
+## 14. Estado actual del proyecto
 
 | Componente | Estado |
 |---|---|
 | Aplicación web | Desarrollada y desplegada |
 | Base de datos TiDB Cloud | Configurada |
-| Aplicación de escritorio | Desarrollada |
+| Aplicación de escritorio | Desarrollada y probada |
 | Aplicación móvil | APK generado e instalado |
-| Integración con base de datos | Configurada |
-| Repositorio GitHub | Disponible |
-| Documentación | En actualización |
+| Integración con la base de datos | Configurada |
+| Repositorio GitHub | Disponible y actualizado |
+| Diagramas UML | Documentados |
+| Evidencias y métricas de calidad | En proceso de documentación |
 
 ## 15. Conclusión
 
-TechInventory integra diferentes tecnologías de desarrollo para ofrecer una solución orientada al control de inventarios tecnológicos.
+TechInventory integra diferentes tecnologías de desarrollo de software para ofrecer una solución orientada al control de inventarios tecnológicos.
 
-El proyecto permite centralizar la información de los activos, facilitar su administración y mejorar el seguimiento de préstamos y mantenimientos, con una estructura preparada para continuar incorporando funcionalidades.
+El sistema permite centralizar la información de los activos, facilitar su administración y mejorar el seguimiento de préstamos y mantenimientos.
+
+El proyecto cuenta con tres entornos de uso: web, escritorio y móvil, y una base de datos centralizada que permite mantener la información organizada.

@@ -106,3 +106,80 @@ def test_login_usuario_inactivo():
 
     with cliente.session_transaction() as sesion:
         assert "usuario_id" not in sesion
+
+
+def crear_sesion(cliente, usuario_id=999, rol="Administrador"):
+    """Crea una sesión simulada para probar permisos."""
+    with cliente.session_transaction() as sesion:
+        sesion["usuario_id"] = usuario_id
+        sesion["nombre"] = "Usuario de prueba"
+        sesion["rol"] = rol
+
+
+def test_gestion_usuarios_sin_sesion_redirige():
+    cliente = app.test_client()
+
+    respuesta = cliente.get("/usuarios")
+
+    assert respuesta.status_code == 302
+    assert respuesta.location.endswith("/")
+
+
+def test_tecnico_no_puede_gestionar_usuarios(monkeypatch):
+    cliente = app.test_client()
+    crear_sesion(cliente, rol="Tecnico")
+
+    def consulta_simulada(*args, **kwargs):
+        raise AssertionError("No debería consultar la base de datos")
+
+    monkeypatch.setattr(modulo_app, "consulta_db", consulta_simulada)
+
+    respuesta = cliente.get("/usuarios")
+
+    assert respuesta.status_code == 302
+    assert respuesta.location.endswith("/dashboard")
+
+
+def test_consulta_no_puede_gestionar_categorias(monkeypatch):
+    cliente = app.test_client()
+    crear_sesion(cliente, rol="Consulta")
+
+    def consulta_simulada(*args, **kwargs):
+        raise AssertionError("No debería consultar la base de datos")
+
+    monkeypatch.setattr(modulo_app, "consulta_db", consulta_simulada)
+
+    respuesta = cliente.get("/categorias")
+
+    assert respuesta.status_code == 302
+    assert respuesta.location.endswith("/dashboard")
+
+
+def test_tecnico_puede_consultar_categorias(monkeypatch):
+    cliente = app.test_client()
+    crear_sesion(cliente, rol="Tecnico")
+
+    monkeypatch.setattr(
+        modulo_app,
+        "consulta_db",
+        lambda *args, **kwargs: []
+    )
+
+    respuesta = cliente.get("/categorias")
+
+    assert respuesta.status_code == 200
+
+
+def test_administrador_no_puede_desactivar_su_cuenta(monkeypatch):
+    cliente = app.test_client()
+    crear_sesion(cliente, usuario_id=999, rol="Administrador")
+
+    def consulta_simulada(*args, **kwargs):
+        raise AssertionError("No debería modificar la base de datos")
+
+    monkeypatch.setattr(modulo_app, "consulta_db", consulta_simulada)
+
+    respuesta = cliente.post("/usuarios/999/estado")
+
+    assert respuesta.status_code == 302
+    assert respuesta.location.endswith("/usuarios")

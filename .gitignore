@@ -46,3 +46,8 @@ mobile/android/.idea/
 
 # Certificados locales de conexion
 *.pem
+
+# Informes temporales de cobertura
+htmlcov/
+.coverage
+.pytest_cache/

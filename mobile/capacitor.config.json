@@ -1,0 +1,9 @@
+﻿{
+  "appId": "com.smart.techinventory",
+  "appName": "TechInventory",
+  "webDir": "www",
+  "server": {
+    "url": "https://techinventory-y5qc.onrender.com",
+    "cleartext": false
+  }
+}

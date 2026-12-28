@@ -25,3 +25,24 @@ respaldo_*.sql
 # Scripts y pruebas locales
 importar_datos.py
 desktop/prueba_db.py
+# Respaldos privados de la base de datos
+documentacion/respaldos/
+# Compilaciones de escritorio
+/build/
+/dist/
+
+# Archivos de respaldo locales
+app_respaldo.py
+conexion_respaldo.py
+
+# Dependencias de Node
+mobile/node_modules/
+
+# Archivos temporales de Android
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/**/build/
+mobile/android/.idea/
+
+# Certificados locales de conexion
+*.pem

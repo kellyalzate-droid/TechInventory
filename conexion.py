@@ -1,12 +1,20 @@
 
 import os
+import sys
 import mysql.connector
 from mysql.connector import Error
 from dotenv import load_dotenv
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# Cuando se ejecuta como .exe, busca la configuración
+# junto al ejecutable. Cuando se ejecuta con Python,
+# la busca en la carpeta principal del proyecto.
+if getattr(sys, "frozen", False):
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-load_dotenv(os.path.join(BASE_DIR, ".env"))
+ARCHIVO_ENV = os.path.join(BASE_DIR, ".env")
+load_dotenv(ARCHIVO_ENV)
 
 
 def conectar_db():
@@ -26,7 +34,8 @@ def conectar_db():
             database=os.getenv("DB_NAME"),
             ssl_ca=certificado,
             ssl_verify_cert=True,
-            ssl_verify_identity=True
+            ssl_verify_identity=True,
+            connection_timeout=15
         )
 
         return conexion

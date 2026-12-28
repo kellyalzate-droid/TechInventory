@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TechInventory</string>
+    <string name="title_activity_main">TechInventory</string>
+    <string name="package_name">com.smart.techinventory</string>
+    <string name="custom_url_scheme">com.smart.techinventory</string>
+</resources>
